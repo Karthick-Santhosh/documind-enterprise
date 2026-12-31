@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DocuMind Enterprise</title>
+<style>body{font-family:system-ui;max-width:820px;margin:40px auto;padding:0 16px}input,textarea,button{width:100%;padding:10px;margin:6px 0}pre{background:#111;color:#eee;padding:16px;white-space:pre-wrap;border-radius:8px}</style></head>
+<body><h1>DocuMind Enterprise</h1><p>IAM-aware GenAI knowledge assistant. Demo login: employee@documind.local / Employee@123</p>
+<input id=email value="employee@documind.local"><input id=pw type=password value="Employee@123">
+<button onclick="login()">Login</button>
+<textarea id=q rows="3">What is the remote work policy?</textarea>
+<button onclick="ask()">Ask with citations</button><pre id=out></pre>
+<script>
+let token='';
+async function login(){const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:pw.value})});const d=await r.json();token=d.token||'';out.textContent=token?'Logged in. Roles: '+d.roles:JSON.stringify(d);}
+async function ask(){const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({question:q.value,topK:5})});out.textContent=JSON.stringify(await r.json(),null,2);}
+</script></body></html>
