@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-at-least-32-chars}
+      LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama-data:/root/.ollama"]
+  # Production vector store (pgvector) - enable when moving off in-memory retrieval:
+  db:
+    image: pgvector/pgvector:pg16
+    profiles: ["prod"]
+    environment:
+      POSTGRES_DB: documind
+      POSTGRES_USER: documind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-documind}
+    ports: ["5432:5432"]
+volumes: {ollama-data: {}}
