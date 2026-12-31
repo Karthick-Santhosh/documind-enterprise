@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: documind-enterprise
+server:
+  port: 8080
+documind:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-in-production-32chars}
+  llm:
+    provider: ${LLM_PROVIDER:extractive}   # extractive | ollama
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:llama3.1}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
